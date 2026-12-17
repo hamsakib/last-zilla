@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(location.hostname.endsWith("github.io"))location.replace("https://pundapundi.vercel.app/"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pundapundi</title>
+<title>পুন্দাপুন্দি · Pundapundi</title>
 <meta name="claude:search" content="A daily elimination game for the 64 districts of Bangladesh. Each day you tap a district on a real, zoomable map of Bangladesh to vote it out and guess which one the crowd kicks out next; at the nightly reveal one district goes to the graveyard until one remains. Dark map-first design in Bangladesh green and red with a light mode, switchable between Bangla and English with Gen Z slang. Real multiplayer with a live group chat room, a hate map and fun stats about which district votes out which. A last-one-standing voting game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header{padding:16px 0 14px;border-bottom:1px solid var(--line)}
-.hd{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
+.hd{display:flex;gap:10px 14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.brand{text-align:center;margin-bottom:10px}
+.brand h1{margin:0 auto;max-width:none;line-height:1.1}
+.tag{margin:2px 0 0;color:var(--mut);font-weight:600;font-size:15px}
+.stats{justify-content:center}
 h1{font-size:clamp(28px,4.4vw,40px);font-weight:800;max-width:9em}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--mut)}
 .pill b{color:var(--ink)}
@@ -122,7 +126,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .gl summary{cursor:pointer;font-weight:700;min-height:28px}
 .gl summary span{color:var(--mut);font-weight:400;margin-right:6px}
 .gl .mini{margin:6px 0 0}
-@media(max-width:600px){.tools{margin-left:0}.search{width:calc(100% - 80px);left:68px;transform:none}}
+@media(max-width:600px){.mapbox{height:max(380px,calc(100svh - var(--hh,300px)));min-height:0}.tools{margin-left:0}.search{width:calc(100% - 80px);left:68px;transform:none}}
 .chatbtn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:700;display:flex;align-items:center;gap:8px}
 .chatbtn i{background:var(--r);color:#fff;font-style:normal;border-radius:999px;padding:0 8px;font-size:13px}
 .msg{min-height:1.5em;margin:10px 0 0;font-weight:600;color:var(--gold)}
@@ -177,8 +181,8 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
 <body>
 <header>
   <div class="wrap">
+    <div class="brand"><h1 id="title">পুন্দাপুন্দি</h1><p class="tag" id="tag"></p></div>
     <div class="hd">
-      <h1 id="title">Pundapundi</h1>
       <span class="pill"><i class="dot"></i><b id="sOn">–</b><span id="lOn"></span></span><span class="pill"><b id="sVis">–</b><span id="lVis"></span></span>
       <div class="tools">
         <button class="chatbtn" id="chatBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.4A8 8 0 1 1 21 12z"/></svg><span id="chatT"></span><i id="chatN" hidden></i></button>
@@ -314,13 +318,13 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
 {
 const SB="https://xinhknkfwbrpirxuitng.supabase.co/rest/v1/rpc/",KEY="sb_publishable_2J22rVhwUTTV6T5LACTclA_pg35KNuM";
 const T={
-en:{title:"Pundapundi",online:"online",day:"day",left:"zilla left",votes:"secret votes today",time:"until the reveal",cta:"Guess who goes next",q:"Find a zilla",hint:"Tap a zilla to vote and guess",hintL:"You're locked in for today. ab chill, wait for the reveal",load:"Loading the desh…",
+en:{title:"পুন্দাপুন্দি",online:"online",day:"day",left:"zilla left",votes:"secret votes today",time:"until the reveal",cta:"Guess who goes next",q:"Find a zilla",hint:"Tap a zilla to vote and guess",hintL:"You're locked in for today. ab chill, wait for the reveal",load:"Loading the desh…",
 vote:"Vote out",guess:"Guess next",pH:"Your picks today",pV:"Vote out:",pG:"Your guess:",notyet:"not yet",
 reason:"why tho? (optional, everyone sees it)",lock:"Lock my picks",locking:"Locking…",locked:"Locked ✓",need:"Pick a vote and a guess first",streak:"day streak of correct guesses",
 hLive:"Live votes",subLive:"who's cooked right now",noLive:"no votes yet today. be the first.",hLast:"Last reveal",noLast:"No reveal yet. first blood at midnight (BD time).",hGrave:"Graveyard",noGrave:"nobody's out yet. for now.",hWhy:"Why people voted",subWhy:"receipts from the crowd",noWhy:"no reasons yet today.",anon:"anon",
 champ:"Season {s} winner: {d}",
 dK:"Day {n} is over. The desh voted out",ok:"You called it. big brain energy.",bad:"Nah, you guessed {g}. streak reset, it's giving L.",none:"You didn't guess on day {n}.",tot:"{v} votes in total · {p}% guessed right",copy:"Copy my result",copied:"Copied!",close:"Play today",closeW:"Close",
-e_already_voted:"This device already played today. come back tomorrow mama.",e_too_many_votes:"Too many votes from this network today.",e_invalid_pick:"That pick isn't valid anymore, refresh kore dekho.",e_slow_down:"Aste mama, slow down a bit.",e_empty:"Write something first.",divOf:"{d} division",youFrom:"You're from {d}",chatFrom:"from {d}",pkH:"Pick your chat name",pkSave:"Let's go",slowOn:"🐢 Slow mode: one message every {s}s",e_slow_mode:"Slow mode is on. Wait a bit.",notRight:"not right?",home2:"My area:",fMineD:"<em>{h}</em> division wants <em>{t}</em> gone the most.",fMineWaitD:"No votes from {h} division yet. get your friends in.",fSelLD:"Who does this division want gone?",fSelPD:"Pick a division…",dCivil:"Civil war",dCivilS:"{h} division's #1 target is its own zilla",dSelfS:"{p}% of {h} division's votes are against its own zillas",dLoud:"Loudest division",dLoudS:"{c} votes from here",dBrain:"Big brain division",dTop:"Hated by the most divisions",dTopS:"#1 target for {n} of 8 divisions",gpsNeed:"You're in Bangladesh, so your zilla is set from your location. Allow location access and try again.",gpsNoMatch:"Your location doesn't look like it's in Bangladesh. Turn on GPS and try again.",e_need_gps:"In Bangladesh your zilla can only be set with your location.",gpsBD:"Tap the button to find your zilla.",visits:"visits",from:"most from",someone:"someone from {h} voted out",someoneX:"someone voted out",now:"now",divTop:"Most voted in each division",least:"5 least-voted zillas",gVotes:"{v} votes",gTop:"Divisions that voted against it most",gNo:"No division data for this day.",e_banned:"You're banned for now. touch grass, come back later.",
+e_already_voted:"This device already played today. come back tomorrow mama.",e_too_many_votes:"Too many votes from this network today.",e_invalid_pick:"That pick isn't valid anymore, refresh kore dekho.",e_slow_down:"Aste mama, slow down a bit.",e_empty:"Write something first.",divOf:"{d} division",youFrom:"You're from {d}",chatFrom:"from {d}",tag:"Last district standing wins",pkH:"Pick your chat name",pkSave:"Let's go",slowOn:"🐢 Slow mode: one message every {s}s",e_slow_mode:"Slow mode is on. Wait a bit.",notRight:"not right?",home2:"My area:",fMineD:"<em>{h}</em> division wants <em>{t}</em> gone the most.",fMineWaitD:"No votes from {h} division yet. get your friends in.",fSelLD:"Who does this division want gone?",fSelPD:"Pick a division…",dCivil:"Civil war",dCivilS:"{h} division's #1 target is its own zilla",dSelfS:"{p}% of {h} division's votes are against its own zillas",dLoud:"Loudest division",dLoudS:"{c} votes from here",dBrain:"Big brain division",dTop:"Hated by the most divisions",dTopS:"#1 target for {n} of 8 divisions",gpsNeed:"You're in Bangladesh, so your zilla is set from your location. Allow location access and try again.",gpsNoMatch:"Your location doesn't look like it's in Bangladesh. Turn on GPS and try again.",e_need_gps:"In Bangladesh your zilla can only be set with your location.",gpsBD:"Tap the button to find your zilla.",visits:"visits",from:"most from",someone:"someone from {h} voted out",someoneX:"someone voted out",now:"now",divTop:"Most voted in each division",least:"5 least-voted zillas",gVotes:"{v} votes",gTop:"Divisions that voted against it most",gNo:"No division data for this day.",e_banned:"You're banned for now. touch grass, come back later.",
 home:"My zilla:",homeSet:"set it",homeChange:"change",homeOff:"cookies off",hH:"Which zilla are you from?",gps:"Detect with my location",gpsWait:"Finding you…",gpsFound:"Looks like you're in {d}. Save it?",gpsOut:"Hmm, you seem to be outside Bangladesh or using a VPN. Just pick your zilla below.",gpsTz:"Your device timezone isn't Bangladesh. Outside BD or on a VPN? Pick your zilla below.",gpsFail:"Couldn't get your location. Pick your zilla below.",homeSelL:"Or pick it yourself",homePick:"Choose a zilla…",homeSave:"Save my zilla",homeClose:"Later",
 ckT:"We use cookies and your district (never your exact location) to make fun stats like which zilla hates which. Turning it off deletes the stats data we have about this device. A device ID is always kept so nobody can vote twice.",ckH:"Cookie preferences",ckOk:"Keep it on",ckOff:"Turn it off",ckOn2:"Turn it on",ckSet:"Cookie preferences",ckOnNow:"Cookies are on.",ckOffNow:"Cookies are off.",
 heat:"Hate map",heatOn:"Hate map: redder = more votes against it this season",
@@ -329,13 +333,13 @@ cHated:"Most hated zilla",cHatedS:"{c} votes against it this season",cFav:"Natio
 chat:"Group chat",chatH:"Desh group chat",as:"you're",send:"Send",say:"Say something to the desh…",noMsg:"chat is dead rn. say hi.",
 fine:"Real votes from real people. One play per device per day. The reveal happens every night at 12:00 AM Bangladesh time. Map data: geoBoundaries (CC BY 4.0).",
 share:"Pundapundi, day {n}: {d} got kicked out. My guess: {g} {m}. Streak: {s}"},
-bn:{title:"Pundapundi",online:"অনলাইন",day:"দিন",left:"জেলা বাকি",votes:"আজকের সিক্রেট ভোট",time:"রিভিল বাকি",cta:"পরের জন কে? গেস করো",q:"জেলা খুঁজো",hint:"জেলায় ট্যাপ করে ভোট দাও আর গেস করো",hintL:"আজকের জন্য লক। এখন চিল, রিভিলের অপেক্ষা",load:"দেশ লোড হচ্ছে…",
+bn:{title:"পুন্দাপুন্দি",online:"অনলাইন",day:"দিন",left:"জেলা বাকি",votes:"আজকের সিক্রেট ভোট",time:"রিভিল বাকি",cta:"পরের জন কে? গেস করো",q:"জেলা খুঁজো",hint:"জেলায় ট্যাপ করে ভোট দাও আর গেস করো",hintL:"আজকের জন্য লক। এখন চিল, রিভিলের অপেক্ষা",load:"দেশ লোড হচ্ছে…",
 vote:"ভোট আউট",guess:"এটাই যাবে",pH:"আজকের পিক",pV:"ভোট আউট:",pG:"তোমার গেস:",notyet:"এখনো না",
 reason:"কেন বাদ? (অপশনাল, সবাই দেখবে)",lock:"পিক লক করো",locking:"লক হচ্ছে…",locked:"লক ✓",need:"আগে ভোট আর গেস দুইটাই দাও",streak:"দিনের সঠিক গেস স্ট্রিক",
 hLive:"লাইভ ভোট",subLive:"এখন কে কে বিপদে",noLive:"আজ এখনো কেউ ভোট দেয় নাই। তুমিই ফার্স্ট হও।",hLast:"শেষ রিভিল",noLast:"এখনো কেউ যায় নাই। রাত ১২টায় (বাংলাদেশ সময়) প্রথম শিকার।",hGrave:"কবরস্থান",noGrave:"কেউ এখনো বাদ পড়ে নাই। আপাতত।",hWhy:"পাবলিক কেন ভোট দিল",subWhy:"ক্রাউডের রিসিট",noWhy:"আজ এখনো কেউ কারণ লেখে নাই।",anon:"অচেনা",
 champ:"সিজন {s} এর চ্যাম্পিয়ন: {d}",
 dK:"দিন {n} শেষ। দেশ বাদ দিল",ok:"একদম ঠিক গেস! বিগ ব্রেইন।",bad:"উহু, তুমি গেস করছিলা {g}। স্ট্রিক শেষ, পুরাই L.",none:"দিন {n} এ তুমি গেস করো নাই।",tot:"মোট {v} ভোট · {p}% ঠিক গেস করছে",copy:"রেজাল্ট কপি করো",copied:"কপি হয়ে গেছে!",close:"আজকে খেলি",closeW:"বন্ধ করো",
-e_already_voted:"এই ডিভাইস থেকে আজ অলরেডি খেলা হইছে। কালকে আসো মামা।",e_too_many_votes:"এই নেটওয়ার্ক থেকে আজ অনেক বেশি ভোট পড়ছে।",e_invalid_pick:"এই পিক আর ভ্যালিড না, রিফ্রেশ করে দেখো।",e_slow_down:"আস্তে মামা, একটু থামো।",e_empty:"আগে কিছু লেখো।",divOf:"{d} বিভাগ",youFrom:"তুমি {d} থেকে",chatFrom:"{d} থেকে",pkH:"তোমার চ্যাট নাম দাও",pkSave:"চলো",slowOn:"🐢 স্লো মোড: {s} সেকেন্ডে একটা মেসেজ",e_slow_mode:"স্লো মোড চলছে, একটু ওয়েট করো।",notRight:"ভুল?",home2:"আমার এলাকা:",fMineD:"<em>{h}</em> বিভাগের মানুষ সবচেয়ে বেশি বাদ দিতে চায় <em>{t}</em> রে।",fMineWaitD:"{h} বিভাগ থেকে এখনো ভোট আসে নাই। বন্ধুদের ডাকো।",fSelLD:"এই বিভাগের মানুষ কারে বাদ দিতে চায়?",fSelPD:"বিভাগ বাছো…",dCivil:"ঘরের শত্রু",dCivilS:"{h} বিভাগ সবচেয়ে বেশি বাদ দিতে চায় নিজেরই জেলারে",dSelfS:"{h} বিভাগের {p}% ভোট নিজের জেলাগুলোর বিরুদ্ধে",dLoud:"সবচেয়ে চিল্লানো বিভাগ",dLoudS:"এখান থেকে {c} টা ভোট",dBrain:"বিগ ব্রেইন বিভাগ",dTop:"সবচেয়ে বেশি বিভাগের টার্গেট",dTopS:"৮টা বিভাগের মধ্যে {n}টার এক নম্বর টার্গেট",gpsNeed:"তুমি বাংলাদেশে আছো, তাই জেলা সেট হবে লোকেশন দিয়ে। লোকেশন পারমিশন দিয়ে আবার চেষ্টা করো।",gpsNoMatch:"তোমার লোকেশন বাংলাদেশের ভিতরে মনে হচ্ছে না। GPS অন করে আবার চেষ্টা করো।",e_need_gps:"বাংলাদেশ থেকে জেলা শুধু লোকেশন দিয়েই সেট করা যায়।",gpsBD:"বাটনে ট্যাপ করো, তোমার জেলা খুঁজে বের করা হবে।",visits:"ভিজিট",from:"সবচেয়ে বেশি এসেছে",someone:"{h} থেকে কেউ একজন বাদ দিল",someoneX:"কেউ একজন বাদ দিল",now:"এখন",divTop:"প্রতি বিভাগে সবচেয়ে বেশি ভোট খাওয়া",least:"সবচেয়ে কম ভোট পাওয়া ৫ জেলা",gVotes:"{v} ভোট",gTop:"যে বিভাগগুলো সবচেয়ে বেশি বাদ দিতে চাইছে",gNo:"এই দিনের বিভাগের ডেটা নাই।",e_banned:"তোমারে আপাতত ব্যান করা হইছে। একটু ঘাস ছুঁয়ে আসো।",
+e_already_voted:"এই ডিভাইস থেকে আজ অলরেডি খেলা হইছে। কালকে আসো মামা।",e_too_many_votes:"এই নেটওয়ার্ক থেকে আজ অনেক বেশি ভোট পড়ছে।",e_invalid_pick:"এই পিক আর ভ্যালিড না, রিফ্রেশ করে দেখো।",e_slow_down:"আস্তে মামা, একটু থামো।",e_empty:"আগে কিছু লেখো।",divOf:"{d} বিভাগ",youFrom:"তুমি {d} থেকে",chatFrom:"{d} থেকে",tag:"শেষ পর্যন্ত টিকে থাকা জেলাই জিতবে",pkH:"তোমার চ্যাট নাম দাও",pkSave:"চলো",slowOn:"🐢 স্লো মোড: {s} সেকেন্ডে একটা মেসেজ",e_slow_mode:"স্লো মোড চলছে, একটু ওয়েট করো।",notRight:"ভুল?",home2:"আমার এলাকা:",fMineD:"<em>{h}</em> বিভাগের মানুষ সবচেয়ে বেশি বাদ দিতে চায় <em>{t}</em> রে।",fMineWaitD:"{h} বিভাগ থেকে এখনো ভোট আসে নাই। বন্ধুদের ডাকো।",fSelLD:"এই বিভাগের মানুষ কারে বাদ দিতে চায়?",fSelPD:"বিভাগ বাছো…",dCivil:"ঘরের শত্রু",dCivilS:"{h} বিভাগ সবচেয়ে বেশি বাদ দিতে চায় নিজেরই জেলারে",dSelfS:"{h} বিভাগের {p}% ভোট নিজের জেলাগুলোর বিরুদ্ধে",dLoud:"সবচেয়ে চিল্লানো বিভাগ",dLoudS:"এখান থেকে {c} টা ভোট",dBrain:"বিগ ব্রেইন বিভাগ",dTop:"সবচেয়ে বেশি বিভাগের টার্গেট",dTopS:"৮টা বিভাগের মধ্যে {n}টার এক নম্বর টার্গেট",gpsNeed:"তুমি বাংলাদেশে আছো, তাই জেলা সেট হবে লোকেশন দিয়ে। লোকেশন পারমিশন দিয়ে আবার চেষ্টা করো।",gpsNoMatch:"তোমার লোকেশন বাংলাদেশের ভিতরে মনে হচ্ছে না। GPS অন করে আবার চেষ্টা করো।",e_need_gps:"বাংলাদেশ থেকে জেলা শুধু লোকেশন দিয়েই সেট করা যায়।",gpsBD:"বাটনে ট্যাপ করো, তোমার জেলা খুঁজে বের করা হবে।",visits:"ভিজিট",from:"সবচেয়ে বেশি এসেছে",someone:"{h} থেকে কেউ একজন বাদ দিল",someoneX:"কেউ একজন বাদ দিল",now:"এখন",divTop:"প্রতি বিভাগে সবচেয়ে বেশি ভোট খাওয়া",least:"সবচেয়ে কম ভোট পাওয়া ৫ জেলা",gVotes:"{v} ভোট",gTop:"যে বিভাগগুলো সবচেয়ে বেশি বাদ দিতে চাইছে",gNo:"এই দিনের বিভাগের ডেটা নাই।",e_banned:"তোমারে আপাতত ব্যান করা হইছে। একটু ঘাস ছুঁয়ে আসো।",
 home:"আমার জেলা:",homeSet:"সেট করো",homeChange:"বদলাও",homeOff:"কুকি বন্ধ",hH:"তুমি কোন জেলার?",gps:"লোকেশন দিয়ে বের করো",gpsWait:"খুঁজতেছি…",gpsFound:"মনে হচ্ছে তুমি {d} তে আছো। সেভ করবা?",gpsOut:"হুম, মনে হচ্ছে তুমি বাংলাদেশের বাইরে আছো, নাহলে VPN অন। নিচে থেকে নিজের জেলা বেছে নাও।",gpsTz:"তোমার ডিভাইসের টাইমজোন বাংলাদেশের না। দেশের বাইরে নাকি VPN অন? নিচে থেকে জেলা বেছে নাও।",gpsFail:"লোকেশন পাওয়া গেল না। নিচে থেকে জেলা বেছে নাও।",homeSelL:"অথবা নিজেই বেছে নাও",homePick:"জেলা বাছো…",homeSave:"জেলা সেভ করো",homeClose:"পরে",
 ckT:"আমরা কুকি আর তোমার জেলা (এক্স্যাক্ট লোকেশন কখনো না) ইউজ করি মজার ডেটা বানাতে, যেমন কোন জেলা কারে দেখতে পারে না। বন্ধ করলে এই ডিভাইসের ডেটা মুছে ফেলা হবে। ডাবল ভোট ঠেকাতে একটা ডিভাইস আইডি সবসময় থাকে।",ckH:"কুকি প্রেফারেন্স",ckOk:"অন রাখো",ckOff:"বন্ধ করো",ckOn2:"অন করো",ckSet:"কুকি প্রেফারেন্স",ckOnNow:"কুকি অন আছে।",ckOffNow:"কুকি বন্ধ আছে।",
 heat:"হেট ম্যাপ",heatOn:"হেট ম্যাপ: যত লাল, এই সিজনে তত বেশি ভোট খাইছে",
@@ -423,7 +427,7 @@ svg.addEventListener("pointermove",e=>{
   last=[e.clientX,e.clientY];
 });
 const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;svg.classList.remove("drag");if(pts.size==1)last=[...pts.values()][0]};
-svg.addEventListener("pointerup",e=>{const was=moved;up(e);if(was<=6&&!pts.size){const p=e.target.closest?.("path");if(p&&!p.classList.contains("dead"))openSheet(+p.dataset.i);else closeSheet()}});
+svg.addEventListener("pointerup",e=>{const was=moved;up(e);if(was<=6&&!pts.size){const p=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("path");if(p&&!p.classList.contains("dead"))openSheet(+p.dataset.i);else closeSheet()}});
 svg.addEventListener("pointercancel",up);
 svg.addEventListener("pointerleave",()=>$("tip").hidden=true);
 svg.addEventListener("wheel",e=>{e.preventDefault();const m=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY<0?1.2:1/1.2,m.x,m.y)},{passive:false});
@@ -496,7 +500,7 @@ function render(){
   for(const k of["title","cta","pH","pV","pG","hLive","subLive","hLast","hGrave"])$(k).textContent=t(k);
   $("lOn").textContent=t("online");$("lDay").textContent=t("day");$("lLeft").textContent=t("left");$("lVotes").textContent=t("votes");$("lTime").textContent=t("time");$("lStreak").textContent=t("streak");
   $("lbn").setAttribute("aria-pressed",lang=="bn");$("len").setAttribute("aria-pressed",lang=="en");
-  $("chatT").textContent=t("chat");$("cH").textContent=t("chatH");$("cOnL").textContent=t("online");$("cAs").textContent=t("as");$("cSend").textContent=t("send");$("pkH").textContent=t("pkH");$("pkSave").textContent=t("pkSave");$("cText").placeholder=t("say");
+  $("chatT").textContent=t("chat");$("cH").textContent=t("chatH");$("cOnL").textContent=t("online");$("cAs").textContent=t("as");$("cSend").textContent=t("send");$("pkH").textContent=t("pkH");$("tag").textContent=t("tag");$("pkSave").textContent=t("pkSave");$("cText").placeholder=t("say");
   $("fabT").textContent=t("hWhy");$("wH").textContent=t("hWhy");$("wS").textContent=t("subWhy");$("wClose").textContent=t("closeW");
   $("q").placeholder=t("q");$("ckSet").textContent=t("ckSet");$("heat").textContent=t("heat");$("heat").setAttribute("aria-pressed",heat);
   $("pHome").textContent=consent==="0"?t("home")+" "+t("homeOff"):home!=null?t("youFrom",{d:nm(home)}):homeDiv!=null?t("youFrom",{d:dvn(homeDiv)}):t("home")+" —";
@@ -535,6 +539,8 @@ function tick(){
   if(s===0&&Date.now()-lastFetch>5000)load();
 }
 
+const setHH=()=>{const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",(h.getBoundingClientRect().height)+"px")};
+addEventListener("resize",setHH);addEventListener("load",setHH);setTimeout(setHH,300);
 /* ---------- chat ---------- */
 let slow=0,coolUntil=0;
 function setSlow(v){slow=v;$("cSlow").hidden=!slow;if(slow)$("cSlow").textContent=t("slowOn",{s:num(slow)})}
