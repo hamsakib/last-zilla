@@ -97,7 +97,7 @@ function loginView(msg=""){
     try{const r=await rpc("lz_admin_login",{p_password:$("pw").value});token=r.token;try{sessionStorage.setItem("lz-admin",token)}catch(e){}shell()}
     catch(err){$("le").textContent=ERR[err.message]||err.message}};
 }
-const TABS=[["overview","Overview"],["chat","Chat"],["reasons","Vote reasons"],["bans","Bans"],["words","Bad words"]];
+const TABS=[["overview","Overview"],["chat","Chat"],["reasons","Vote reasons"],["bans","Bans"],["words","Bad words"],["bots","Bots"]];
 function shell(){
   $("app").innerHTML=`<header><div class="wrap"><div class="hd"><h1>Last Zilla admin</h1><button class="btn sm" id="rf">Refresh</button><a class="btn sm" href="./" style="display:inline-flex;align-items:center;text-decoration:none">Open game</a><button class="btn sm" id="lo">Log out</button></div>
     <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join("")}</div></div></header><main class="wrap" id="main"></main>`;
@@ -112,6 +112,7 @@ async function show(){
     else if(tab==="chat")chat(await admin("messages"));
     else if(tab==="reasons")reasons(await admin("reasons"));
     else if(tab==="bans")bans(await admin("bans"));
+    else if(tab==="bots")bots(await rpc("lz_admin_bots",{p_token:token,p_action:"get",p_args:{}}).catch(e=>{if(e.message==="not_admin")logout(true);throw e}));
     else words(await admin("words"));
   }catch(e){if(e.message!=="not_admin")m.innerHTML=`<p class="err">${esc(ERR[e.message]||e.message)}</p>`}
 }
@@ -185,6 +186,22 @@ function words(rows){
   const reload=()=>admin("words").then(words);
   $("wf").onsubmit=async e=>{e.preventDefault();try{await admin("add_word",{word:$("w").value,whole:$("whole").checked});toast("Added");reload()}catch(err){toast(ERR[err.message]||err.message)}};
   $("main").onclick=async e=>{const b=e.target.closest("[data-w]");if(!b)return;try{await admin("remove_word",{word:b.dataset.w});toast("Removed");reload()}catch(err){toast(ERR[err.message]||err.message)}};
+}
+function bots(o){
+  const tiles=[["Bot votes today",o.bot_votes],["Real votes today",o.real_votes],["Bots online",o.bots_online],["Bot chat msgs",o.bot_msgs],["Bot target today",o.target??0]];
+  $("main").innerHTML=`<h2>Bots are ${o.on?"<span style='color:var(--g,#2fbf71)'>ON</span>":"OFF"}</h2>
+  <p class="empty" style="font-size:14px">Every real vote replaces one bot vote. Bot votes are deleted before each reveal, so they never decide who goes out. Bots switch off for good once real votes in a day reach the limit below.</p>
+  <div class="tiles">${tiles.map(([k,v])=>`<div class="tile"><b class="num">${Number(v).toLocaleString()}</b><br><span>${k}</span></div>`).join("")}</div>
+  <form class="row" id="bf" style="margin-top:16px">
+    <label>Bot votes per day (max) <input type="number" id="bmax" min="0" max="15000" value="${o.max}" style="width:120px"></label>
+    <label>Turn bots off at real votes/day <input type="number" id="boff" min="1" value="${o.off_at}" style="width:120px"></label>
+    <button class="btn">Save</button></form>
+  <div class="row" style="margin-top:12px"><button class="btn ${o.on?"":"green"}" id="btog">${o.on?"Turn bots off":"Turn bots on"}</button>
+    <button class="btn red" id="bpurge">Delete all bot data now</button></div>`;
+  const call=(action,args={})=>rpc("lz_admin_bots",{p_token:token,p_action:action,p_args:args}).then(bots).catch(e=>toast(ERR[e.message]||e.message));
+  $("bf").onsubmit=e=>{e.preventDefault();call("set",{max:+$("bmax").value,off_at:+$("boff").value}).then(()=>toast("Saved"))};
+  $("btog").onclick=()=>call("set",{on:!o.on});
+  $("bpurge").onclick=()=>{if(confirm("Delete every bot vote and bot chat message, and turn bots off?"))call("purge").then(()=>toast("Bot data deleted"))};
 }
 token?shell():loginView();
 }
