@@ -556,7 +556,7 @@ async function pullChat(){
     chatReady=true;renderChat();
   }catch(e){}
 }
-let nameSet=!!ls.get("lz-name-set",false)||!!ls.get("lz-name",null);
+let nameSet=!!ls.get("lz-name-set",false);
 function chatMode(err){
   $("cPick").hidden=nameSet;$("cForm").hidden=!nameSet;
   if(!nameSet){$("pkName").value=myName;$("pkErr").textContent=err||"";setTimeout(()=>{$("pkName").focus();$("pkName").select()},50)}
