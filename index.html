@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname.endsWith("github.io"))location.replace("https://last-zilla.vercel.app/"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Last Zilla Standing</title>
 <meta name="claude:search" content="A daily elimination game for the 64 districts of Bangladesh. Each day you tap a district on a real, zoomable map of Bangladesh to vote it out and guess which one the crowd kicks out next; at the nightly reveal one district goes to the graveyard until one remains. Dark map-first design in Bangladesh green and red with a light mode, switchable between Bangla and English with Gen Z slang. Real multiplayer with a live group chat room, a hate map and fun stats about which district votes out which. A last-one-standing voting game.">
@@ -257,7 +258,6 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
 <dialog id="homeDlg">
   <div class="dl">
     <h2 id="hH" style="font-size:30px;color:var(--ink)"></h2>
-    <button class="big" id="gps"></button>
     <p class="res" id="gpsMsg" role="status"></p>
     <label class="sub" for="homeSel" id="homeSelL"></label>
     <select id="homeSel"></select>
@@ -346,7 +346,7 @@ const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-10
 const ck={get(k){const m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?decodeURIComponent(m[1]):null},set(k,v){document.cookie=k+"="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax"+(location.protocol=="https:"?"; Secure":"")}};
 const PID=ck.get("lz_pid")||ls.get("lz-pid",null)||uuid();ls.set("lz-pid",PID);ck.set("lz_pid",PID);
 const DEVICE=/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":/Android/.test(navigator.userAgent)?"android":/Mobi/.test(navigator.userAgent)?"other":"desktop";
-let country=null,consent=ck.get("lz_consent"),home=ls.get("lz-home",null),homeSrc=ls.get("lz-home-src",null),stats=null,heat=false;
+let country=null,geo=null,askedNow=false,consent=ck.get("lz_consent"),home=ls.get("lz-home",null),homeSrc=ls.get("lz-home-src",null),stats=null,heat=false;
 const NICKS=["mama","bhai","apu","bro","polapain","dosto","boss","chacha"];
 let myName=ls.get("lz-name",null)||NICKS[Math.floor(Math.random()*NICKS.length)]+"_"+Math.floor(1000+Math.random()*9000);ls.set("lz-name",myName);
 let myHash=ls.get("lz-hash",null);
@@ -492,6 +492,7 @@ function render(){
   $("q").placeholder=t("q");$("ckSet").textContent=t("ckSet");$("heat").textContent=t("heat");$("heat").setAttribute("aria-pressed",heat);
   $("pHome").textContent=t("home")+" "+(consent==="0"?t("homeOff"):home!=null?nm(home):"—");
   $("homeBtn").textContent=consent==="0"?t("ckSet"):home!=null?t("homeChange"):t("homeSet");
+  $("homeBtn").hidden=consent!=="0"&&(!geo||geo.country==="BD");
   if(!st){$("hint").textContent=t("load");return}
   const lk=locked(),p=pick();
   $("hint").textContent=heat?t("heatOn"):lk?t("hintL"):t("hint");
@@ -560,7 +561,7 @@ async function hello(){
 const inBD=()=>country!==null?country==="BD":true;
 function ckPanel(){$("ckH").textContent=t("ckH");
   $("ckOk").textContent=consent==="0"?t("ckOn2"):"✓ "+t("ckOk");$("ckOff").textContent=(consent==="0"?"✓ ":"")+t("ckOff")}
-function setConsent(v){consent=v?"1":"0";ck.set("lz_consent",consent);$("consent").hidden=true;hello();render();renderFun()}
+function setConsent(v){consent=v?"1":"0";ck.set("lz_consent",consent);$("consent").hidden=true;if(!v){home=null;homeSrc=null;ls.set("lz-home",null);ls.set("lz-home-src",null)}hello().then(()=>v&&detect());render();renderFun()}
 $("ckOk").onclick=()=>setConsent(true);
 $("ckOff").onclick=()=>setConsent(false);
 $("ckX").onclick=()=>$("consent").hidden=true;
@@ -571,10 +572,9 @@ let gpsHome=null;
 function openHome(){
   if(consent==="0"){$("ckSet").click();return}
   ls.set("lz-home-asked",true);gpsHome=null;
-  $("hH").textContent=t("hH");$("gps").textContent=t("gps");$("homeSelL").textContent=t("homeSelL");$("homeSave").textContent=t("homeSave");$("homeClose").textContent=t("homeClose");
+  $("hH").textContent=t("hH");$("homeSelL").textContent=t("homeSelL");$("homeSave").textContent=t("homeSave");$("homeClose").textContent=t("homeClose");
   fillHomeSel();$("homeSel").value=home??"";
-  const bd=inBD();for(const id of["homeSelL","homeSel"])$(id).hidden=bd;$("homeSave").hidden=bd;
-  $("gpsMsg").textContent=bd?t("gpsBD"):t("gpsOut");$("gpsMsg").className="res";
+  $("gpsMsg").textContent=t("gpsOut");$("gpsMsg").className="res";
   if(!$("homeDlg").open)$("homeDlg").showModal();
 }
 function districtAt(lat,lon){
@@ -587,7 +587,7 @@ function districtAt(lat,lon){
     for(let i=0;i<paths.length;i++){try{if(paths[i].isPointInFill(q))return i}catch(e){}}}
   return null;
 }
-$("gps").onclick=()=>{
+const _unusedGps=()=>{
   const m=$("gpsMsg");m.className="res";
   if(!navigator.geolocation){m.textContent=t("gpsFail");return}
   m.textContent=t("gpsWait");
@@ -598,8 +598,8 @@ $("gps").onclick=()=>{
   },()=>{m.textContent=inBD()?t("gpsNeed"):t("gpsFail")},{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
 };
 $("homeSave").onclick=async()=>{
-  const v=inBD()?gpsHome:($("homeSel").value===""?null:+$("homeSel").value);if(v==null)return;
-  const src=gpsHome===v?"gps":"manual";
+  const v=$("homeSel").value===""?null:+$("homeSel").value;if(v==null)return;
+  const src="manual";
   try{await rpc("lz_hello",{p_player:PID,p_consent:true,p_home:v,p_src:src,p_device:DEVICE})}
   catch(e){$("gpsMsg").className="res";$("gpsMsg").textContent=errText(e);return}
   home=v;homeSrc=src;ls.set("lz-home",home);ls.set("lz-home-src",homeSrc);
@@ -607,6 +607,21 @@ $("homeSave").onclick=async()=>{
 };
 $("homeClose").onclick=()=>$("homeDlg").close();
 $("homeBtn").onclick=openHome;
+// zilla from the visitor's connection (Vercel IP geolocation), like Skinmax
+const CITY={chittagong:48,chattogram:48,comilla:40,cumilla:40,bogra:13,bogura:13,jessore:42,jashore:42,barisal:53,barishal:53,nawabganj:11,"chapai nawabganj":11,"maulvi bazar":18,maulvibazar:18,netrakona:17,"cox's bazar":62,"coxs bazar":62,savar:30,tongi:23,narsinghdi:31,brahmanbaria:32};
+const cityToZilla=c=>{if(!c)return null;const k=c.toLowerCase().trim();if(k in CITY)return CITY[k];const i=Z.findIndex(z=>z[0].toLowerCase()===k);return i<0?null:i};
+async function detect(){
+  if(consent==="0")return;
+  try{const r=await fetch("api/geo",{cache:"no-store"});if(r.ok)geo=await r.json()}catch(e){}
+  if(!geo||!geo.country)return;                       // no location data (local preview): do nothing
+  if(geo.country==="BD"){
+    let d=geo.lat!=null&&geo.lon!=null?districtAt(geo.lat,geo.lon):null;
+    if(d==null)d=cityToZilla(geo.city);
+    if(d!=null&&(d!==home||homeSrc!=="ip")){home=d;homeSrc="ip";ls.set("lz-home",home);ls.set("lz-home-src",homeSrc);await hello();render();renderFun()}
+    return;
+  }
+  if(home==null&&!askedNow){askedNow=true;setTimeout(openHome,800)}   // outside BD or VPN: ask
+}
 $("heat").onclick=()=>{heat=!heat;if(heat&&!stats)loadStats();render()};
 
 async function loadStats(){try{stats=await rpc("lz_stats",{});renderFun();if(heat)paintMap()}catch(e){}}
@@ -681,7 +696,7 @@ $("dCopy").onclick=async()=>{const L=st.last,ok=L.my_guess===L.district,txt=t("s
   try{await navigator.clipboard.writeText(txt);$("dCopy").textContent=t("copied")}catch(e){$("dTot").textContent=txt}};
 setVB();render();
 if(consent==null){consent="1";ck.set("lz_consent","1")}
-hello().then(()=>{if(consent!=="0"&&home==null&&!ls.get("lz-home-asked",false))setTimeout(openHome,1200)});
+hello().then(detect);
 loadStats();setInterval(()=>{if(!document.hidden)loadStats()},60000);
 fingerprint().then(f=>{FP=f;load()});
 setInterval(tick,1000);
