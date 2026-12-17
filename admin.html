@@ -61,6 +61,7 @@ h2{font-size:22px;margin:0 0 10px}
 .words button{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--mut);font-size:18px}
 .empty{color:var(--mut)}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-weight:700}
+.slowbox{display:flex;align-items:center;gap:10px;margin:4px 0 14px}.slowbox select{min-height:40px;border-radius:10px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -143,11 +144,13 @@ function wireBan(reload){
   });
 }
 function chat(rows){
-  $("main").innerHTML=`<h2>Latest chat messages</h2>${rows.length?`<ul class="list">${rows.map(r=>`<li>
+  $("main").innerHTML=`<div class="slowbox"><b>Slow mode</b> <select id="slowSel" aria-label="Chat slow mode"><option value="0">Off</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option></select></div><h2>Latest chat messages</h2>${rows.length?`<ul class="list">${rows.map(r=>`<li>
     <div><div class="meta"><b>${esc(r.name)}</b> · ${when(r.at)} · player ${esc(r.player.slice(0,8))} · net ${esc(r.ip)}${r.banned?'<span class="tag">banned</span>':""}</div><div class="body">${esc(r.body)}</div></div>
     <div class="acts"><button class="btn sm" data-del="${r.id}">Delete</button><button class="btn sm" data-delall="${esc(r.player)}">Delete all by them</button><button class="btn red sm" data-row="${r.id}">Ban</button></div>
     ${banOpen===r.id?banForm(r.player):""}</li>`).join("")}</ul>`:`<p class="empty">No messages.</p>`}`;
   const m=$("main"),reload=()=>admin("messages").then(chat);
+  const ss=$("slowSel");admin("slow").then(r=>{ss.value=String(r.seconds)}).catch(()=>{});
+  ss.onchange=()=>admin("set_slow",{seconds:+ss.value}).then(r=>{ss.value=String(r.seconds);toast(r.seconds?`Slow mode on: ${r.seconds}s`:"Slow mode off")}).catch(e=>toast(e.message));
   m.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
     try{
       if(b.dataset.del){await admin("delete_message",{id:+b.dataset.del});toast("Deleted");reload()}

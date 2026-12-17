@@ -49,7 +49,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-vFpvMe298j1pumG3OlIYT46rG7OqedAzCKXB+RcODKc=' 'sha256-q4GnMQcpkMj22IdmutSjCX3gJqf1M3rfdURBZfbl3kY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://xinhknkfwbrpirxuitng.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-vFpvMe298j1pumG3OlIYT46rG7OqedAzCKXB+RcODKc=' 'sha256-B3cdn6Ep+uTNRPokYCp3LWzWOO3c/nxCih3qrQfdK3s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://xinhknkfwbrpirxuitng.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "X-Robots-Tag",
