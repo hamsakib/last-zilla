@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -105,7 +105,22 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .ok{color:var(--g)}
 .top5{list-style:none;padding:0;margin:0 0 10px}
 .top5 li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-.top5 li:first-child{color:var(--r);font-weight:700}
+.top5{counter-reset:n}
+.top5 li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:0 8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.top5 li::before{counter-increment:n;content:counter(n);color:var(--mut);font-weight:700}
+.top5 li small{grid-column:2/-1;color:var(--mut);font-size:13px}
+.top5 li:first-child span:first-of-type{color:var(--r);font-weight:700}
+.mini{list-style:none;padding:0;margin:0 0 14px}.mini li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.mini li span:first-child{color:var(--mut)}
+#dMore h3{font-size:18px;margin:16px 0 6px}
+.lfeed{list-style:none;padding:0;margin:14px 0 0;max-height:340px;overflow-y:auto;border-top:1px solid var(--line)}
+.lfeed li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lfeed li time{color:var(--mut);font-size:13px;white-space:nowrap}
+.lfeed b{color:var(--r)}
+.gl{display:flex;flex-direction:column;gap:6px}
+.gl details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.gl summary{cursor:pointer;font-weight:700;min-height:28px}
+.gl summary span{color:var(--mut);font-weight:400;margin-right:6px}
+.gl .mini{margin:6px 0 0}
 @media(max-width:600px){.tools{margin-left:0}.search{width:calc(100% - 80px);left:68px;transform:none}}
 .chatbtn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:700;display:flex;align-items:center;gap:8px}
 .chatbtn i{background:var(--r);color:#fff;font-style:normal;border-radius:999px;padding:0 8px;font-size:13px}
@@ -160,8 +175,8 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
 <header>
   <div class="wrap">
     <div class="hd">
-      <h1 id="title">শেষ জেলা কে?</h1>
-      <span class="pill"><i class="dot"></i><b id="sOn">১</b><span id="lOn"></span></span>
+      <h1 id="title">Last Zilla Standing</h1>
+      <span class="pill"><i class="dot"></i><b id="sOn">–</b><span id="lOn"></span></span><span class="pill"><b id="sVis">–</b><span id="lVis"></span></span>
       <div class="tools">
         <button class="chatbtn" id="chatBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.4A8 8 0 1 1 21 12z"/></svg><span id="chatT"></span><i id="chatN" hidden></i></button>
         <div class="lang" role="group" aria-label="Language"><button id="lbn" aria-pressed="true">বাংলা</button><button id="len" aria-pressed="false">EN</button></div>
@@ -207,6 +222,7 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
     <div>
       <h2 id="hLive"></h2><p class="sub" id="subLive"></p>
       <div id="live"></div>
+      <ol class="lfeed" id="lfeed"></ol>
     </div>
     <div>
       <h2 id="hLast"></h2>
@@ -255,7 +271,8 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
     <p class="k" id="dK"></p>
     <h2 id="dN"></h2>
     <p class="res" id="dR"></p>
-    <ul class="top5" id="dTop"></ul>
+    <ol class="top5" id="dTop"></ol>
+    <div id="dMore"></div>
     <p class="sub" id="dTot"></p>
     <button class="big" id="dCopy"></button>
     <button class="ghost" id="dClose"></button>
@@ -294,7 +311,7 @@ reason:"why tho? (optional, everyone sees it)",lock:"Lock my picks",locking:"Loc
 hLive:"Live votes",subLive:"who's cooked right now",noLive:"no votes yet today. be the first.",hLast:"Last reveal",noLast:"No reveal yet. first blood at midnight (BD time).",hGrave:"Graveyard",noGrave:"nobody's out yet. for now.",hWhy:"Why people voted",subWhy:"receipts from the crowd",noWhy:"no reasons yet today.",anon:"anon",
 champ:"Season {s} winner: {d}",
 dK:"Day {n} is over. The desh voted out",ok:"You called it. big brain energy.",bad:"Nah, you guessed {g}. streak reset, it's giving L.",none:"You didn't guess on day {n}.",tot:"{v} votes in total · {p}% guessed right",copy:"Copy my result",copied:"Copied!",close:"Play today",closeW:"Close",
-e_already_voted:"This device already played today. come back tomorrow mama.",e_too_many_votes:"Too many votes from this network today.",e_invalid_pick:"That pick isn't valid anymore, refresh kore dekho.",e_slow_down:"Aste mama, slow down a bit.",e_empty:"Write something first.",e_banned:"You're banned for now. touch grass, come back later.",
+e_already_voted:"This device already played today. come back tomorrow mama.",e_too_many_votes:"Too many votes from this network today.",e_invalid_pick:"That pick isn't valid anymore, refresh kore dekho.",e_slow_down:"Aste mama, slow down a bit.",e_empty:"Write something first.",visits:"visits",from:"most from",someone:"someone from {h} voted out",someoneX:"someone voted out",now:"now",divTop:"Most voted in each division",least:"5 least-voted zillas",gVotes:"{v} votes",gTop:"Zillas that voted against it most",gNo:"No zilla data for this day.",e_banned:"You're banned for now. touch grass, come back later.",
 home:"My zilla:",homeSet:"set it",homeChange:"change",homeOff:"cookies off",hH:"Which zilla are you from?",gps:"Detect with my location",gpsWait:"Finding you…",gpsFound:"Looks like you're in {d}. Save it?",gpsOut:"Hmm, you seem to be outside Bangladesh or using a VPN. Just pick your zilla below.",gpsTz:"Your device timezone isn't Bangladesh. Outside BD or on a VPN? Pick your zilla below.",gpsFail:"Couldn't get your location. Pick your zilla below.",homeSelL:"Or pick it yourself",homePick:"Choose a zilla…",homeSave:"Save my zilla",homeClose:"Later",
 ckT:"We use cookies and your district (never your exact location) to make fun stats like which zilla hates which. Turning it off deletes the stats data we have about this device. A device ID is always kept so nobody can vote twice.",ckH:"Cookie preferences",ckOk:"Keep it on",ckOff:"Turn it off",ckOn2:"Turn it on",ckSet:"Cookie preferences",ckOnNow:"Cookies are on.",ckOffNow:"Cookies are off.",
 heat:"Hate map",heatOn:"Hate map: redder = more votes against it this season",
@@ -309,7 +326,7 @@ reason:"কেন বাদ? (অপশনাল, সবাই দেখবে)"
 hLive:"লাইভ ভোট",subLive:"এখন কে কে বিপদে",noLive:"আজ এখনো কেউ ভোট দেয় নাই। তুমিই ফার্স্ট হও।",hLast:"শেষ রিভিল",noLast:"এখনো কেউ যায় নাই। রাত ১২টায় (বাংলাদেশ সময়) প্রথম শিকার।",hGrave:"কবরস্থান",noGrave:"কেউ এখনো বাদ পড়ে নাই। আপাতত।",hWhy:"পাবলিক কেন ভোট দিল",subWhy:"ক্রাউডের রিসিট",noWhy:"আজ এখনো কেউ কারণ লেখে নাই।",anon:"অচেনা",
 champ:"সিজন {s} এর চ্যাম্পিয়ন: {d}",
 dK:"দিন {n} শেষ। দেশ বাদ দিল",ok:"একদম ঠিক গেস! বিগ ব্রেইন।",bad:"উহু, তুমি গেস করছিলা {g}। স্ট্রিক শেষ, পুরাই L.",none:"দিন {n} এ তুমি গেস করো নাই।",tot:"মোট {v} ভোট · {p}% ঠিক গেস করছে",copy:"রেজাল্ট কপি করো",copied:"কপি হয়ে গেছে!",close:"আজকে খেলি",closeW:"বন্ধ করো",
-e_already_voted:"এই ডিভাইস থেকে আজ অলরেডি খেলা হইছে। কালকে আসো মামা।",e_too_many_votes:"এই নেটওয়ার্ক থেকে আজ অনেক বেশি ভোট পড়ছে।",e_invalid_pick:"এই পিক আর ভ্যালিড না, রিফ্রেশ করে দেখো।",e_slow_down:"আস্তে মামা, একটু থামো।",e_empty:"আগে কিছু লেখো।",e_banned:"তোমারে আপাতত ব্যান করা হইছে। একটু ঘাস ছুঁয়ে আসো।",
+e_already_voted:"এই ডিভাইস থেকে আজ অলরেডি খেলা হইছে। কালকে আসো মামা।",e_too_many_votes:"এই নেটওয়ার্ক থেকে আজ অনেক বেশি ভোট পড়ছে।",e_invalid_pick:"এই পিক আর ভ্যালিড না, রিফ্রেশ করে দেখো।",e_slow_down:"আস্তে মামা, একটু থামো।",e_empty:"আগে কিছু লেখো।",visits:"ভিজিট",from:"সবচেয়ে বেশি এসেছে",someone:"{h} থেকে কেউ একজন বাদ দিল",someoneX:"কেউ একজন বাদ দিল",now:"এখন",divTop:"প্রতি বিভাগে সবচেয়ে বেশি ভোট খাওয়া",least:"সবচেয়ে কম ভোট পাওয়া ৫ জেলা",gVotes:"{v} ভোট",gTop:"যে জেলাগুলো সবচেয়ে বেশি বাদ দিতে চাইছে",gNo:"এই দিনের জেলার ডেটা নাই।",e_banned:"তোমারে আপাতত ব্যান করা হইছে। একটু ঘাস ছুঁয়ে আসো।",
 home:"আমার জেলা:",homeSet:"সেট করো",homeChange:"বদলাও",homeOff:"কুকি বন্ধ",hH:"তুমি কোন জেলার?",gps:"লোকেশন দিয়ে বের করো",gpsWait:"খুঁজতেছি…",gpsFound:"মনে হচ্ছে তুমি {d} তে আছো। সেভ করবা?",gpsOut:"হুম, মনে হচ্ছে তুমি বাংলাদেশের বাইরে আছো, নাহলে VPN অন। নিচে থেকে নিজের জেলা বেছে নাও।",gpsTz:"তোমার ডিভাইসের টাইমজোন বাংলাদেশের না। দেশের বাইরে নাকি VPN অন? নিচে থেকে জেলা বেছে নাও।",gpsFail:"লোকেশন পাওয়া গেল না। নিচে থেকে জেলা বেছে নাও।",homeSelL:"অথবা নিজেই বেছে নাও",homePick:"জেলা বাছো…",homeSave:"জেলা সেভ করো",homeClose:"পরে",
 ckT:"আমরা কুকি আর তোমার জেলা (এক্স্যাক্ট লোকেশন কখনো না) ইউজ করি মজার ডেটা বানাতে, যেমন কোন জেলা কারে দেখতে পারে না। বন্ধ করলে এই ডিভাইসের ডেটা মুছে ফেলা হবে। ডাবল ভোট ঠেকাতে একটা ডিভাইস আইডি সবসময় থাকে।",ckH:"কুকি প্রেফারেন্স",ckOk:"অন রাখো",ckOff:"বন্ধ করো",ckOn2:"অন করো",ckSet:"কুকি প্রেফারেন্স",ckOnNow:"কুকি অন আছে।",ckOffNow:"কুকি বন্ধ আছে।",
 heat:"হেট ম্যাপ",heatOn:"হেট ম্যাপ: যত লাল, এই সিজনে তত বেশি ভোট খাইছে",
@@ -334,10 +351,11 @@ const NICKS=["mama","bhai","apu","bro","polapain","dosto","boss","chacha"];
 let myName=ls.get("lz-name",null)||NICKS[Math.floor(Math.random()*NICKS.length)]+"_"+Math.floor(1000+Math.random()*9000);ls.set("lz-name",myName);
 let myHash=ls.get("lz-hash",null);
 
-let lang=ls.get("lz-lang","bn"),st=null,FP="",devVoted=false,sel=null,draft={vote:null,guess:null,reason:""},busy=false,msg="",skew=0,lastFetch=0;
+let lang=ls.get("lz-lang","en"),st=null,FP="",devVoted=false,sel=null,draft={vote:null,guess:null,reason:""},busy=false,msg="",skew=0,lastFetch=0;
 const bnD="০১২৩৪৫৬৭৮৯";
 const num=n=>lang=="bn"?String(n).replace(/\d/g,c=>bnD[c]):String(n);
 const fmt=n=>num(Number(n).toLocaleString("en"));
+const fmtK=n=>{n=Number(n)||0;return num(n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,"")+"M":n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,"")+"k":n.toLocaleString("en"))};
 const t=(k,v={})=>(T[lang][k]??T.en[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??"");
 const nm=i=>i==null?t("notyet"):Z[i][lang=="bn"?1:0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -453,7 +471,13 @@ function showDlg(){
   $("dN").textContent=nm(L.district);
   const ok=L.my_guess===L.district,r=$("dR");r.className="res"+(ok?" ok":"");
   r.textContent=L.my_guess==null?t("none",{n:num(L.day)}):ok?t("ok"):t("bad",{g:nm(L.my_guess)});
-  $("dTop").innerHTML=(L.top||[]).map(([i,v])=>`<li><span>${esc(nm(i))}</span><span>${fmt(v)}</span></li>`).join("");
+  const HM=Object.fromEntries((L.homes||[]).map(([d,h])=>[d,h]));
+  const from=d=>{const h=HM[d];return h&&h.length?`<small>${esc(t("from"))} ${h.slice(0,3).map(([z,n])=>esc(nm(z))+" "+fmtK(n)).join(" · ")}</small>`:""};
+  $("dTop").innerHTML=(L.top||[]).map(([i,v])=>`<li><span>${esc(nm(i))}</span><span>${fmt(v)}</span>${from(i)}</li>`).join("");
+  const C=L.counts||[],bestDiv={};for(const[d,n]of C){const v=Z[d][2];if(!bestDiv[v]||n>bestDiv[v][1])bestDiv[v]=[d,n]}
+  const divs=Object.entries(bestDiv).sort((a,b)=>b[1][1]-a[1][1]);
+  $("dMore").innerHTML=(divs.length?`<h3>${esc(t("divTop"))}</h3><ul class="mini">${divs.map(([v,[d,n]])=>`<li><span>${esc(DV[v][lang=="bn"?1:0])}</span><span>${esc(nm(d))} · ${fmt(n)}</span></li>`).join("")}</ul>`:"")
+    +((L.least||[]).length?`<h3>${esc(t("least"))}</h3><ul class="mini">${L.least.map(([d,n])=>`<li><span>${esc(nm(d))}</span><span>${fmt(n)}</span></li>`).join("")}</ul>`:"");
   $("dTot").textContent=t("tot",{v:fmt(L.total),p:num(L.right_pct)});
   $("dCopy").textContent=t("copy");$("dClose").textContent=t("close");
   if(!$("dlg").open)$("dlg").showModal();
@@ -472,7 +496,9 @@ function render(){
   const lk=locked(),p=pick();
   $("hint").textContent=heat?t("heatOn"):lk?t("hintL"):t("hint");
   $("sDay").textContent=num(st.day);$("sLeft").textContent=num(st.alive.length);$("sStreak").textContent=num(st.streak);
-  $("sVotes").textContent=fmt(st.total);$("sOn").textContent=fmt(st.online);$("cOn").textContent=fmt(st.online);
+  $("sVotes").textContent=fmt(st.total);$("sOn").textContent=fmt(st.online);$("sVis").textContent=fmtK(st.visits);$("lVis").textContent=t("visits");
+  const ago=at=>{const s=Math.max(0,Math.round((Date.now()+skew-Date.parse(at))/1000));return s<10?t("now"):num(s<60?s+"s":s<3600?Math.floor(s/60)+"m":Math.floor(s/3600)+"h")};
+  $("lfeed").innerHTML=st.feed.map(([h,v,at])=>`<li><span>${esc(h!=null&&h>=0?t("someone",{h:nm(h)}):t("someoneX"))} <b>${esc(nm(v))}</b></span><time>${ago(at)}</time></li>`).join("");$("cOn").textContent=fmt(st.online);
   $("vV").textContent=nm(p.vote);$("vG").textContent=nm(p.guess);
   const rs=$("reason");rs.placeholder=t("reason");if(document.activeElement!==rs)rs.value=st.mine?(st.mine.reason||""):draft.reason;rs.disabled=lk;
   const b=$("lock"),ready=p.vote!=null&&p.guess!=null;
@@ -482,7 +508,11 @@ function render(){
   $("live").innerHTML=st.live.length?st.live.map(([i,v])=>`<div class="bar"><div class="l"><span>${esc(nm(i))}</span><span>${fmt(v)}</span></div><div class="tr"><div class="f" style="width:${v/mx*100}%"></div></div></div>`).join(""):`<p class="sub">${esc(t("noLive"))}</p>`;
   const L=st.last,champ=st.winner!=null&&st.season>1?`<p class="sub">${esc(t("champ",{s:num(st.season-1),d:nm(st.winner)}))}</p>`:"";
   $("last").innerHTML=(L?`<div class="reveal"><span class="sub">${esc(t("day"))} ${num(L.day)}</span><div class="num">${esc(nm(L.district))}</div><span>${fmt(L.votes)} / ${fmt(L.total)}</span></div>`:`<p class="sub">${esc(t("noLast"))}</p>`)+champ;
-  $("grave").innerHTML=st.grave.length?st.grave.map(([i])=>`<span>${esc(nm(i))}</span>`).join(""):`<p class="sub">${esc(t("noGrave"))}</p>`;
+  const open=new Set([...document.querySelectorAll("#grave details[open]")].map(d=>d.dataset.k));
+  $("grave").className="gl";
+  $("grave").innerHTML=st.grave.length?st.grave.map(([i,d,v,h])=>`<details data-k="${d}" ${open.has(String(d))?"open":""}><summary><span>${esc(t("day"))} ${num(d)}</span>${esc(nm(i))}</summary>
+    <div class="sub" style="margin:4px 0 0">${esc(t("gVotes",{v:fmt(v)}))}</div>
+    ${h&&h.length?`<div class="sub" style="margin:8px 0 0">${esc(t("gTop"))}</div><ul class="mini">${h.map(([z,n])=>`<li><span>${esc(nm(z))}</span><span>${fmt(n)}</span></li>`).join("")}</ul>`:`<div class="sub">${esc(t("gNo"))}</div>`}</details>`).join(""):`<p class="sub">${esc(t("noGrave"))}</p>`;
   $("feed").innerHTML=st.reasons.length?st.reasons.map(([h,v,r])=>`<li><span class="u">${esc(t("anon"))}#${esc(h)} → ${esc(nm(v))}</span>${esc(r)}</li>`).join(""):`<li class="sub">${esc(t("noWhy"))}</li>`;
   $("fabN").textContent=num(st.reasons.length);
   paintMap();
