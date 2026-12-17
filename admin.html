@@ -5,7 +5,7 @@
 <script>if(location.hostname.endsWith("github.io"))location.replace("https://pundapundi.vercel.app/admin.html")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Last Zilla · Admin</title>
+<title>Pundapundi · Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -91,7 +91,7 @@ function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout
 function logout(expired){if(!expired&&token)admin("logout").catch(()=>{});token=null;try{sessionStorage.removeItem("lz-admin")}catch(e){}loginView(expired?ERR.not_admin:"")}
 
 function loginView(msg=""){
-  $("app").innerHTML=`<form class="login wrap" id="lf"><h1>Last Zilla admin</h1><input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" aria-label="Admin password"><button class="btn red">Log in</button><p class="err" id="le">${esc(msg)}</p></form>`;
+  $("app").innerHTML=`<form class="login wrap" id="lf"><h1>Pundapundi admin</h1><input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" aria-label="Admin password"><button class="btn red">Log in</button><p class="err" id="le">${esc(msg)}</p></form>`;
   $("pw").focus();
   $("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";
     try{const r=await rpc("lz_admin_login",{p_password:$("pw").value});token=r.token;try{sessionStorage.setItem("lz-admin",token)}catch(e){}shell()}
@@ -99,7 +99,7 @@ function loginView(msg=""){
 }
 const TABS=[["overview","Overview"],["chat","Chat"],["reasons","Vote reasons"],["bans","Bans"],["words","Bad words"],["bots","Bots"]];
 function shell(){
-  $("app").innerHTML=`<header><div class="wrap"><div class="hd"><h1>Last Zilla admin</h1><button class="btn sm" id="rf">Refresh</button><a class="btn sm" href="./" style="display:inline-flex;align-items:center;text-decoration:none">Open game</a><button class="btn sm" id="lo">Log out</button></div>
+  $("app").innerHTML=`<header><div class="wrap"><div class="hd"><h1>Pundapundi admin</h1><button class="btn sm" id="rf">Refresh</button><a class="btn sm" href="./" style="display:inline-flex;align-items:center;text-decoration:none">Open game</a><button class="btn sm" id="lo">Log out</button></div>
     <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join("")}</div></div></header><main class="wrap" id="main"></main>`;
   $("lo").onclick=()=>logout(false);$("rf").onclick=show;
   document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;banOpen=null;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));show()};

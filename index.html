@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(location.hostname.endsWith("github.io"))location.replace("https://pundapundi.vercel.app/"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Last Zilla Standing</title>
+<title>Pundapundi</title>
 <meta name="claude:search" content="A daily elimination game for the 64 districts of Bangladesh. Each day you tap a district on a real, zoomable map of Bangladesh to vote it out and guess which one the crowd kicks out next; at the nightly reveal one district goes to the graveyard until one remains. Dark map-first design in Bangladesh green and red with a light mode, switchable between Bangla and English with Gen Z slang. Real multiplayer with a live group chat room, a hate map and fun stats about which district votes out which. A last-one-standing voting game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -177,7 +177,7 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
 <header>
   <div class="wrap">
     <div class="hd">
-      <h1 id="title">Last Zilla Standing</h1>
+      <h1 id="title">Pundapundi</h1>
       <span class="pill"><i class="dot"></i><b id="sOn">–</b><span id="lOn"></span></span><span class="pill"><b id="sVis">–</b><span id="lVis"></span></span>
       <div class="tools">
         <button class="chatbtn" id="chatBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.4A8 8 0 1 1 21 12z"/></svg><span id="chatT"></span><i id="chatN" hidden></i></button>
@@ -308,7 +308,7 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
 {
 const SB="https://xinhknkfwbrpirxuitng.supabase.co/rest/v1/rpc/",KEY="sb_publishable_2J22rVhwUTTV6T5LACTclA_pg35KNuM";
 const T={
-en:{title:"Last Zilla Standing",online:"online",day:"day",left:"zilla left",votes:"secret votes today",time:"until the reveal",cta:"Guess who goes next",q:"Find a zilla",hint:"Tap a zilla to vote and guess",hintL:"You're locked in for today. ab chill, wait for the reveal",load:"Loading the desh…",
+en:{title:"Pundapundi",online:"online",day:"day",left:"zilla left",votes:"secret votes today",time:"until the reveal",cta:"Guess who goes next",q:"Find a zilla",hint:"Tap a zilla to vote and guess",hintL:"You're locked in for today. ab chill, wait for the reveal",load:"Loading the desh…",
 vote:"Vote out",guess:"Guess next",pH:"Your picks today",pV:"Vote out:",pG:"Your guess:",notyet:"not yet",
 reason:"why tho? (optional, everyone sees it)",lock:"Lock my picks",locking:"Locking…",locked:"Locked ✓",need:"Pick a vote and a guess first",streak:"day streak of correct guesses",
 hLive:"Live votes",subLive:"who's cooked right now",noLive:"no votes yet today. be the first.",hLast:"Last reveal",noLast:"No reveal yet. first blood at midnight (BD time).",hGrave:"Graveyard",noGrave:"nobody's out yet. for now.",hWhy:"Why people voted",subWhy:"receipts from the crowd",noWhy:"no reasons yet today.",anon:"anon",
@@ -322,8 +322,8 @@ fH:"Fun data",fS:"Season {s} · {n} votes · from players who shared their zilla
 cHated:"Most hated zilla",cHatedS:"{c} votes against it this season",cFav:"Nation's favourite child",cFavS:"fewest votes among the survivors",cRival:"Beef of the season",cRivalS:"they both want each other gone",cSelf:"Self-hate award",cSelfS:"{p}% of its own people voted it out",cLoud:"Loudest zilla",cLoudS:"{c} votes from here",cBrain:"Big brain zilla",cBrainS:"{p}% correct guesses",cDiv:"Division war",cDivS:"{c} votes from {a} against {b}",cPeak:"Peak voting hour",cPeakS:"most votes land around this time",cDev:"Android vs iPhone",cDevS:"{d}% desktop",cDhaka:"Dhaka vs everyone",cDhakaS:"of all votes are against Dhaka",e_bad_word:"Bhai mukh shamlao. bad words are not allowed here.",e_bad_name:"That nickname has a bad word, pick another one.",e_net:"Net gese naki? try again.",
 chat:"Group chat",chatH:"Desh group chat",as:"you're",send:"Send",say:"Say something to the desh…",noMsg:"chat is dead rn. say hi.",
 fine:"Real votes from real people. One play per device per day. The reveal happens every night at 12:00 AM Bangladesh time. Map data: geoBoundaries (CC BY 4.0).",
-share:"Last Zilla Standing, day {n}: {d} got kicked out. My guess: {g} {m}. Streak: {s}"},
-bn:{title:"শেষ জেলা কে?",online:"অনলাইন",day:"দিন",left:"জেলা বাকি",votes:"আজকের সিক্রেট ভোট",time:"রিভিল বাকি",cta:"পরের জন কে? গেস করো",q:"জেলা খুঁজো",hint:"জেলায় ট্যাপ করে ভোট দাও আর গেস করো",hintL:"আজকের জন্য লক। এখন চিল, রিভিলের অপেক্ষা",load:"দেশ লোড হচ্ছে…",
+share:"Pundapundi, day {n}: {d} got kicked out. My guess: {g} {m}. Streak: {s}"},
+bn:{title:"Pundapundi",online:"অনলাইন",day:"দিন",left:"জেলা বাকি",votes:"আজকের সিক্রেট ভোট",time:"রিভিল বাকি",cta:"পরের জন কে? গেস করো",q:"জেলা খুঁজো",hint:"জেলায় ট্যাপ করে ভোট দাও আর গেস করো",hintL:"আজকের জন্য লক। এখন চিল, রিভিলের অপেক্ষা",load:"দেশ লোড হচ্ছে…",
 vote:"ভোট আউট",guess:"এটাই যাবে",pH:"আজকের পিক",pV:"ভোট আউট:",pG:"তোমার গেস:",notyet:"এখনো না",
 reason:"কেন বাদ? (অপশনাল, সবাই দেখবে)",lock:"পিক লক করো",locking:"লক হচ্ছে…",locked:"লক ✓",need:"আগে ভোট আর গেস দুইটাই দাও",streak:"দিনের সঠিক গেস স্ট্রিক",
 hLive:"লাইভ ভোট",subLive:"এখন কে কে বিপদে",noLive:"আজ এখনো কেউ ভোট দেয় নাই। তুমিই ফার্স্ট হও।",hLast:"শেষ রিভিল",noLast:"এখনো কেউ যায় নাই। রাত ১২টায় (বাংলাদেশ সময়) প্রথম শিকার।",hGrave:"কবরস্থান",noGrave:"কেউ এখনো বাদ পড়ে নাই। আপাতত।",hWhy:"পাবলিক কেন ভোট দিল",subWhy:"ক্রাউডের রিসিট",noWhy:"আজ এখনো কেউ কারণ লেখে নাই।",anon:"অচেনা",
@@ -337,7 +337,7 @@ fH:"মজার ডেটা",fS:"সিজন {s} · {n} ভোট · যা�
 cHated:"সবচেয়ে ঘৃণিত জেলা",cHatedS:"এই সিজনে {c} টা ভোট খাইছে",cFav:"দেশের আদরের সন্তান",cFavS:"টিকে থাকাদের মধ্যে সবচেয়ে কম ভোট",cRival:"সিজনের সেরা বিফ",cRivalS:"দুইজনই দুইজনরে বাদ দিতে চায়",cSelf:"সেলফ-হেট অ্যাওয়ার্ড",cSelfS:"নিজের জেলার {p}% মানুষ নিজেরেই বাদ দিতে চায়",cLoud:"সবচেয়ে চিল্লানো জেলা",cLoudS:"এখান থেকে {c} টা ভোট",cBrain:"বিগ ব্রেইন জেলা",cBrainS:"{p}% সঠিক গেস",cDiv:"বিভাগের যুদ্ধ",cDivS:"{a} থেকে {b} এর বিরুদ্ধে {c} ভোট",cPeak:"পিক ভোটিং টাইম",cPeakS:"এই সময়েই সবচেয়ে বেশি ভোট পড়ে",cDev:"অ্যান্ড্রয়েড বনাম আইফোন",cDevS:"{d}% ডেস্কটপ",cDhaka:"ঢাকা বনাম বাকি সবাই",cDhakaS:"সব ভোটের এতটুকু ঢাকার বিরুদ্ধে",e_bad_word:"ভাই মুখ সামলাও। এখানে গালি চলবে না।",e_bad_name:"এই নিকনেমে গালি আছে, অন্য একটা দাও।",e_net:"নেট গেছে নাকি? আবার ট্রাই করো।",
 chat:"গ্রুপ চ্যাট",chatH:"দেশের গ্রুপ চ্যাট",as:"তুমি",send:"পাঠাও",say:"দেশরে কিছু বলো…",noMsg:"চ্যাট এখন মরা। হাই দাও।",
 fine:"আসল মানুষের আসল ভোট। প্রতি ডিভাইসে দিনে একবার খেলা যাবে। রিভিল হয় প্রতি রাত ১২টায়, বাংলাদেশ সময়ে। ম্যাপ ডেটা: geoBoundaries (CC BY 4.0)।",
-share:"শেষ জেলা কে? দিন {n}: {d} আউট। আমার গেস: {g} {m}। স্ট্রিক: {s}"}};
+share:"Pundapundi, দিন {n}: {d} আউট। আমার গেস: {g} {m}। স্ট্রিক: {s}"}};
 
 const DV=[["Rangpur","রংপুর"],["Rajshahi","রাজশাহী"],["Mymensingh","ময়মনসিংহ"],["Sylhet","সিলেট"],["Dhaka","ঢাকা"],["Khulna","খুলনা"],["Barishal","বরিশাল"],["Chattogram","চট্টগ্রাম"]];
 const Z=[["Panchagarh","পঞ্চগড়",0],["Thakurgaon","ঠাকুরগাঁও",0],["Dinajpur","দিনাজপুর",0],["Nilphamari","নীলফামারী",0],["Lalmonirhat","লালমনিরহাট",0],["Joypurhat","জয়পুরহাট",1],["Rangpur","রংপুর",0],["Kurigram","কুড়িগ্রাম",0],["Sherpur","শেরপুর",2],["Sunamganj","সুনামগঞ্জ",3],["Sylhet","সিলেট",3],["Chapainawabganj","চাঁপাইনবাবগঞ্জ",1],["Naogaon","নওগাঁ",1],["Bogura","বগুড়া",1],["Gaibandha","গাইবান্ধা",0],["Jamalpur","জামালপুর",2],["Mymensingh","ময়মনসিংহ",2],["Netrokona","নেত্রকোনা",2],["Moulvibazar","মৌলভীবাজার",3],["Rajshahi","রাজশাহী",1],["Natore","নাটোর",1],["Sirajganj","সিরাজগঞ্জ",1],["Tangail","টাঙ্গাইল",4],["Gazipur","গাজীপুর",4],["Kishoreganj","কিশোরগঞ্জ",4],["Habiganj","হবিগঞ্জ",3],["Meherpur","মেহেরপুর",5],["Kushtia","কুষ্টিয়া",5],["Pabna","পাবনা",1],["Manikganj","মানিকগঞ্জ",4],["Dhaka","ঢাকা",4],["Narsingdi","নরসিংদী",4],["Brahmanbaria","ব্রাহ্মণবাড়িয়া",7],["Khagrachhari","খাগড়াছড়ি",7],["Chuadanga","চুয়াডাঙ্গা",5],["Jhenaidah","ঝিনাইদহ",5],["Rajbari","রাজবাড়ী",4],["Faridpur","ফরিদপুর",4],["Munshiganj","মুন্সিগঞ্জ",4],["Narayanganj","নারায়ণগঞ্জ",4],["Cumilla","কুমিল্লা",7],["Rangamati","রাঙ্গামাটি",7],["Jashore","যশোর",5],["Magura","মাগুরা",5],["Madaripur","মাদারীপুর",4],["Shariatpur","শরীয়তপুর",4],["Chandpur","চাঁদপুর",7],["Feni","ফেনী",7],["Chattogram","চট্টগ্রাম",7],["Satkhira","সাতক্ষীরা",5],["Khulna","খুলনা",5],["Narail","নড়াইল",5],["Gopalganj","গোপালগঞ্জ",4],["Barishal","বরিশাল",6],["Lakshmipur","লক্ষ্মীপুর",7],["Noakhali","নোয়াখালী",7],["Bandarban","বান্দরবান",7],["Bagerhat","বাগেরহাট",5],["Pirojpur","পিরোজপুর",6],["Jhalokati","ঝালকাঠি",6],["Patuakhali","পটুয়াখালী",6],["Bhola","ভোলা",6],["Cox's Bazar","কক্সবাজার",7],["Barguna","বরগুনা",6]];
