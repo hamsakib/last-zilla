@@ -226,6 +226,7 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
     <button class="x" id="sx" aria-label="Close">×</button>
     <h3 id="shN"></h3><p class="sub" id="shD"></p>
     <div class="row"><button class="bv" id="shV"></button><button class="bg" id="shG"></button></div>
+    <button class="big" id="shL"></button>
   </div>
 </section>
 
@@ -455,8 +456,10 @@ function openSheet(i){
   $("shN").textContent=nm(i);$("shD").textContent=DV[Z[i][2]][lang=="bn"?1:0]+(lang=="bn"?" বিভাগ":" division");
   $("shV").textContent=(p.vote===i?"✓ ":"")+t("vote");$("shG").textContent=(p.guess===i?"✓ ":"")+t("guess");
   $("shV").disabled=$("shG").disabled=lk||!st;
+  lockBtn($("shL"));
   paintMap();
 }
+function lockBtn(b){const lk=locked(),p=pick(),ready=p.vote!=null&&p.guess!=null;b.textContent=lk?t("locked"):busy?t("locking"):ready?t("lock"):t("need");b.disabled=lk||busy||!ready}
 function closeSheet(){sel=null;$("sheet").hidden=true;$("hint").hidden=false;paintMap()}
 $("sx").onclick=closeSheet;
 const saveDraft=()=>st&&ls.set("lz-draft",{k:st.season+"-"+st.day,...draft});
@@ -530,8 +533,7 @@ function render(){
   $("lfeed").innerHTML=st.feed.map(([h,v,at])=>`<li><span>${esc(h!=null&&h>=0?t("someone",{h:dvn(h)}):t("someoneX"))} <b>${esc(nm(v))}</b></span><time>${ago(at)}</time></li>`).join("");$("cOn").textContent=fmt(st.online);setSlow(st.slow||0);
   $("vV").textContent=nm(p.vote);$("vG").textContent=nm(p.guess);
   const rs=$("reason");rs.placeholder=t("reason");if(document.activeElement!==rs)rs.value=st.mine?(st.mine.reason||""):draft.reason;rs.disabled=lk;
-  const b=$("lock"),ready=p.vote!=null&&p.guess!=null;
-  b.textContent=lk?t("locked"):busy?t("locking"):ready?t("lock"):t("need");b.disabled=lk||busy||!ready;
+  lockBtn($("lock"));if(sel!=null)lockBtn($("shL"));
   $("pMsg").textContent=msg||(devVoted&&!st.mine?t("e_already_voted"):"");
   const mx=st.live[0]?.[1]||1;
   $("live").innerHTML=st.live.length?st.live.map(([i,v])=>`<div class="bar"><div class="l"><span>${esc(nm(i))}</span><span>${fmt(v)}</span></div><div class="tr"><div class="f" style="width:${v/mx*100}%"></div></div></div>`).join(""):`<p class="sub">${esc(t("noLive"))}</p>`;
@@ -740,7 +742,7 @@ $("lbn").onclick=()=>{lang="bn";ls.set("lz-lang",lang);render();renderChat();ren
 $("len").onclick=()=>{lang="en";ls.set("lz-lang",lang);render();renderChat();renderFun();if($("homeDlg").open)fillHomeSel()};
 $("cta").onclick=()=>$("picks").scrollIntoView({behavior:"smooth"});
 $("reason").addEventListener("input",e=>{draft.reason=e.target.value;saveDraft()});
-$("lock").onclick=lock;
+$("lock").onclick=lock;$("shL").onclick=lock;
 $("fab").onclick=()=>$("why").showModal();$("wClose").onclick=()=>$("why").close();
 $("dClose").onclick=()=>$("dlg").close();
 $("dCopy").onclick=async()=>{const L=st.last,ok=L.my_guess===L.district,txt=t("share",{n:num(L.day),d:nm(L.district),g:L.my_guess==null?"—":nm(L.my_guess),m:L.my_guess==null?"":ok?"✓":"✗",s:num(st.streak)})+" "+location.href;
