@@ -53,8 +53,11 @@ h1{font-size:clamp(28px,4.4vw,40px);font-weight:800;max-width:9em}
 .stats .timer .num{color:var(--r)}
 .cta{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:14px;background:var(--r);color:#fff;font:800 22px/1 "Baloo Da 2","Hind Siliguri",sans-serif;box-shadow:0 4px 0 #a5122a}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #a5122a}
-.mapbox{position:relative;background:var(--sea);height:min(76vh,820px);min-height:440px;overflow:hidden;touch-action:none;border-bottom:1px solid var(--line)}
+.mapbox{position:relative;background:var(--sea);height:min(76vh,820px);min-height:440px;overflow:hidden;touch-action:pan-y;border-bottom:1px solid var(--line)}
 #svg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+.mapbox.zoomed{touch-action:none}
+@media(max-width:600px){.mapbox{height:62vh;height:62svh;min-height:380px}}
+.msgs,.sheet,.lfeed,.sug{overscroll-behavior:contain}
 #svg.drag{cursor:grabbing}
 #svg path{fill:var(--land);stroke:var(--edge);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill .15s}
 #svg path:hover{fill:var(--landh)}
@@ -144,7 +147,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .chatbtn i{background:var(--r);color:#fff;font-style:normal;border-radius:999px;padding:0 8px;font-size:13px}
 .msg{min-height:1.5em;margin:10px 0 0;font-weight:600;color:var(--gold)}
 :root[data-theme=light] .msg{color:#a77700}
-dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;max-width:440px;width:100%;border-radius:0;border-width:0 0 0 1px}
+dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;height:100dvh;max-height:100dvh;max-width:440px;width:100%;border-radius:0;border-width:0 0 0 1px}
 .ch{display:flex;flex-direction:column;height:100%}
 .chh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .chh h2{font-size:24px;margin-right:auto}
@@ -420,7 +423,7 @@ const paths=[...svg.querySelectorAll("path")];
 const aliveSet=()=>new Set(st?st.alive:Z.map((_,i)=>i));
 const locked=()=>!!(st&&(st.mine||devVoted));
 const pick=()=>st&&st.mine?{vote:st.mine.vote,guess:st.mine.guess}:draft;
-function setVB(){svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);labels()}
+function setVB(){svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.parentElement.classList.toggle("zoomed",vb.w<full.w*.98);labels()}
 function clampVB(){vb.w=Math.min(full.w,Math.max(full.w/12,vb.w));vb.h=vb.w*full.h/full.w;vb.x=Math.min(full.x+full.w-vb.w*.3,Math.max(full.x-vb.w*.7,vb.x));vb.y=Math.min(full.y+full.h-vb.h*.3,Math.max(full.y-vb.h*.7,vb.y))}
 function zoomAt(f,cx,cy){cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;const nw=Math.min(full.w,Math.max(full.w/12,vb.w/f)),k=nw/vb.w;vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.w=nw;vb.h=nw*full.h/full.w;clampVB();setVB()}
 function toSvg(x,y){const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM().inverse())}
