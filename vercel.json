@@ -31,7 +31,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-kC/tGzV1qlQi77siDD3gIiFrvtgEQjn/4/TcioOdKE4=' 'sha256-iGMLT/c/XSEVsqFK4g0rUpiX5Yaa0mQ7nsVgQaeYde4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://xinhknkfwbrpirxuitng.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-kC/tGzV1qlQi77siDD3gIiFrvtgEQjn/4/TcioOdKE4=' 'sha256-V0xm9UuT9QHpGjjOaGuFjoT9BQsm50TRP5KMWfFhhSU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://xinhknkfwbrpirxuitng.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     },
@@ -40,7 +40,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-kC/tGzV1qlQi77siDD3gIiFrvtgEQjn/4/TcioOdKE4=' 'sha256-iGMLT/c/XSEVsqFK4g0rUpiX5Yaa0mQ7nsVgQaeYde4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://xinhknkfwbrpirxuitng.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-kC/tGzV1qlQi77siDD3gIiFrvtgEQjn/4/TcioOdKE4=' 'sha256-V0xm9UuT9QHpGjjOaGuFjoT9BQsm50TRP5KMWfFhhSU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://xinhknkfwbrpirxuitng.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     },

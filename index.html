@@ -148,6 +148,10 @@ dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;max-width:440px;widt
 .ch{display:flex;flex-direction:column;height:100%}
 .chh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .chh h2{font-size:24px;margin-right:auto}
+.rooms{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:none;border:1px solid var(--line);background:none;color:var(--mut);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.rooms button[aria-selected="true"]{background:var(--g);border-color:transparent;color:#fff}
+.rooms button .me{font-size:11px;opacity:.8;margin-left:4px}
 .x2{width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mut)}
 .msgs{list-style:none;margin:0;padding:12px 16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px}
 .msgs li{max-width:85%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 12px}
@@ -305,6 +309,7 @@ select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line
 <dialog id="chat" class="drawer">
   <div class="ch">
     <div class="chh"><h2 id="cH"></h2><span class="pill"><i class="dot"></i><b id="cOn">–</b><span id="cOnL"></span></span><button class="x2" id="cClose" aria-label="Close">×</button></div>
+    <div class="rooms" id="rooms" role="tablist" aria-label="Chat rooms"></div>
     <ol class="msgs" id="msgs"></ol>
     <form id="cPick" class="cf" hidden>
       <h3 id="pkH" style="margin:0 0 8px;font-size:18px"></h3>
@@ -337,7 +342,7 @@ const T={
 en:{title:"পুন্দাপুন্দি",online:"online",day:"day",left:"zilla left",votes:"secret votes today",time:"until the reveal",cta:"Guess who goes next",q:"Find a zilla",hint:"Tap a zilla to vote and guess",hintL:"You're locked in for today. ab chill, wait for the reveal",load:"Loading the desh…",
 vote:"Vote out",guess:"Guess next",pH:"Your picks today",pV:"Vote out:",pG:"Your guess:",notyet:"not yet",
 reason:"why tho? (optional, everyone sees it)",lock:"Lock my picks",locking:"Locking…",locked:"Locked ✓",need:"Pick a vote and a guess first",streak:"day streak of correct guesses",
-hLive:"Live votes",subLive:"who's cooked right now",noLive:"no votes yet today. be the first.",hLast:"Last reveal",noLast:"No reveal yet. first blood at 10 PM (BD time).",hGrave:"Graveyard",noGrave:"nobody's out yet. for now.",hWhy:"Why people voted",subWhy:"receipts from the crowd",noWhy:"no reasons yet today.",anon:"unknown",
+hLive:"Live votes",subLive:"who's cooked right now",noLive:"no votes yet today. be the first.",hLast:"Last reveal",noLast:"No reveal yet. first blood at 10 PM (BD time).",hGrave:"Graveyard",noGrave:"nobody's out yet. for now.",hWhy:"Why people voted",subWhy:"receipts from the crowd",noWhy:"no reasons yet today.",anon:"unknown",allBD:"All BD",yours:"you",roomH:"{d} chat",
 champ:"Season {s} winner: {d}",
 dK:"Day {n} is over. The desh voted out",ok:"You called it. big brain energy.",bad:"Nah, you guessed {g}. streak reset, it's giving L.",none:"You didn't guess on day {n}.",tot:"{v} votes in total · {p}% guessed right",copy:"Copy my result",copied:"Copied!",close:"Play today",closeW:"Close",
 e_already_voted:"This device already played today. come back tomorrow mama.",e_too_many_votes:"Too many votes from this network today.",e_invalid_pick:"That pick isn't valid anymore, refresh kore dekho.",e_slow_down:"Aste mama, slow down a bit.",e_empty:"Write something first.",divOf:"{d} division",youFrom:"You're from {d}",chatFrom:"from {d}",tag:"Last district standing wins",pkH:"Pick your chat name",pkSave:"Let's go",slowOn:"🐢 Slow mode: one message every {s}s",e_slow_mode:"Slow mode is on. Wait a bit.",notRight:"not right?",home2:"My area:",fMineD:"<em>{h}</em> division wants <em>{t}</em> gone the most.",fMineWaitD:"No votes from {h} division yet. get your friends in.",fSelLD:"Who does this division want gone?",fSelPD:"Pick a division…",dCivil:"Civil war",dCivilS:"{h} division's #1 target is its own zilla",dSelfS:"{p}% of {h} division's votes are against its own zillas",dLoud:"Loudest division",dLoudS:"{c} votes from here",dBrain:"Big brain division",dTop:"Hated by the most divisions",dTopS:"#1 target for {n} of 8 divisions",gpsNeed:"You're in Bangladesh, so your zilla is set from your location. Allow location access and try again.",gpsNoMatch:"Your location doesn't look like it's in Bangladesh. Turn on GPS and try again.",e_need_gps:"In Bangladesh your zilla can only be set with your location.",gpsBD:"Tap the button to find your zilla.",visits:"visits",from:"most from",someone:"someone from {h} voted out",someoneX:"someone voted out",now:"now",divTop:"Most voted in each division",least:"5 least-voted zillas",gVotes:"{v} votes",gTop:"Divisions that voted against it most",gNo:"No division data for this day.",e_banned:"You're banned for now. touch grass, come back later.",
@@ -352,7 +357,7 @@ share:"Pundapundi, day {n}: {d} got kicked out. My guess: {g} {m}. Streak: {s}"}
 bn:{title:"পুন্দাপুন্দি",online:"অনলাইন",day:"দিন",left:"জেলা বাকি",votes:"আজকের সিক্রেট ভোট",time:"রিভিল বাকি",cta:"পরের জন কে? গেস করো",q:"জেলা খুঁজো",hint:"জেলায় ট্যাপ করে ভোট দাও আর গেস করো",hintL:"আজকের জন্য লক। এখন চিল, রিভিলের অপেক্ষা",load:"দেশ লোড হচ্ছে…",
 vote:"ভোট আউট",guess:"এটাই যাবে",pH:"আজকের পিক",pV:"ভোট আউট:",pG:"তোমার গেস:",notyet:"এখনো না",
 reason:"কেন বাদ? (অপশনাল, সবাই দেখবে)",lock:"পিক লক করো",locking:"লক হচ্ছে…",locked:"লক ✓",need:"আগে ভোট আর গেস দুইটাই দাও",streak:"দিনের সঠিক গেস স্ট্রিক",
-hLive:"লাইভ ভোট",subLive:"এখন কে কে বিপদে",noLive:"আজ এখনো কেউ ভোট দেয় নাই। তুমিই ফার্স্ট হও।",hLast:"শেষ রিভিল",noLast:"এখনো কেউ যায় নাই। রাত ১০টায় (বাংলাদেশ সময়) প্রথম শিকার।",hGrave:"কবরস্থান",noGrave:"কেউ এখনো বাদ পড়ে নাই। আপাতত।",hWhy:"পাবলিক কেন ভোট দিল",subWhy:"ক্রাউডের রিসিট",noWhy:"আজ এখনো কেউ কারণ লেখে নাই।",anon:"অজানা",
+hLive:"লাইভ ভোট",subLive:"এখন কে কে বিপদে",noLive:"আজ এখনো কেউ ভোট দেয় নাই। তুমিই ফার্স্ট হও।",hLast:"শেষ রিভিল",noLast:"এখনো কেউ যায় নাই। রাত ১০টায় (বাংলাদেশ সময়) প্রথম শিকার।",hGrave:"কবরস্থান",noGrave:"কেউ এখনো বাদ পড়ে নাই। আপাতত।",hWhy:"পাবলিক কেন ভোট দিল",subWhy:"ক্রাউডের রিসিট",noWhy:"আজ এখনো কেউ কারণ লেখে নাই।",anon:"অজানা",allBD:"সারা দেশ",yours:"তুমি",roomH:"{d} আড্ডা",
 champ:"সিজন {s} এর চ্যাম্পিয়ন: {d}",
 dK:"দিন {n} শেষ। দেশ বাদ দিল",ok:"একদম ঠিক গেস! বিগ ব্রেইন।",bad:"উহু, তুমি গেস করছিলা {g}। স্ট্রিক শেষ, পুরাই L.",none:"দিন {n} এ তুমি গেস করো নাই।",tot:"মোট {v} ভোট · {p}% ঠিক গেস করছে",copy:"রেজাল্ট কপি করো",copied:"কপি হয়ে গেছে!",close:"আজকে খেলি",closeW:"বন্ধ করো",
 e_already_voted:"এই ডিভাইস থেকে আজ অলরেডি খেলা হইছে। কালকে আসো মামা।",e_too_many_votes:"এই নেটওয়ার্ক থেকে আজ অনেক বেশি ভোট পড়ছে।",e_invalid_pick:"এই পিক আর ভ্যালিড না, রিফ্রেশ করে দেখো।",e_slow_down:"আস্তে মামা, একটু থামো।",e_empty:"আগে কিছু লেখো।",divOf:"{d} বিভাগ",youFrom:"তুমি {d} থেকে",chatFrom:"{d} থেকে",tag:"শেষ পর্যন্ত টিকে থাকা জেলাই জিতবে",pkH:"তোমার চ্যাট নাম দাও",pkSave:"চলো",slowOn:"🐢 স্লো মোড: {s} সেকেন্ডে একটা মেসেজ",e_slow_mode:"স্লো মোড চলছে, একটু ওয়েট করো।",notRight:"ভুল?",home2:"আমার এলাকা:",fMineD:"<em>{h}</em> বিভাগের মানুষ সবচেয়ে বেশি বাদ দিতে চায় <em>{t}</em> রে।",fMineWaitD:"{h} বিভাগ থেকে এখনো ভোট আসে নাই। বন্ধুদের ডাকো।",fSelLD:"এই বিভাগের মানুষ কারে বাদ দিতে চায়?",fSelPD:"বিভাগ বাছো…",dCivil:"ঘরের শত্রু",dCivilS:"{h} বিভাগ সবচেয়ে বেশি বাদ দিতে চায় নিজেরই জেলারে",dSelfS:"{h} বিভাগের {p}% ভোট নিজের জেলাগুলোর বিরুদ্ধে",dLoud:"সবচেয়ে চিল্লানো বিভাগ",dLoudS:"এখান থেকে {c} টা ভোট",dBrain:"বিগ ব্রেইন বিভাগ",dTop:"সবচেয়ে বেশি বিভাগের টার্গেট",dTopS:"৮টা বিভাগের মধ্যে {n}টার এক নম্বর টার্গেট",gpsNeed:"তুমি বাংলাদেশে আছো, তাই জেলা সেট হবে লোকেশন দিয়ে। লোকেশন পারমিশন দিয়ে আবার চেষ্টা করো।",gpsNoMatch:"তোমার লোকেশন বাংলাদেশের ভিতরে মনে হচ্ছে না। GPS অন করে আবার চেষ্টা করো।",e_need_gps:"বাংলাদেশ থেকে জেলা শুধু লোকেশন দিয়েই সেট করা যায়।",gpsBD:"বাটনে ট্যাপ করো, তোমার জেলা খুঁজে বের করা হবে।",visits:"ভিজিট",from:"সবচেয়ে বেশি এসেছে",someone:"{h} থেকে কেউ একজন বাদ দিল",someoneX:"কেউ একজন বাদ দিল",now:"এখন",divTop:"প্রতি বিভাগে সবচেয়ে বেশি ভোট খাওয়া",least:"সবচেয়ে কম ভোট পাওয়া ৫ জেলা",gVotes:"{v} ভোট",gTop:"যে বিভাগগুলো সবচেয়ে বেশি বাদ দিতে চাইছে",gNo:"এই দিনের বিভাগের ডেটা নাই।",e_banned:"তোমারে আপাতত ব্যান করা হইছে। একটু ঘাস ছুঁয়ে আসো।",
@@ -376,6 +381,8 @@ const ck={get(k){const m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)
 const PID=ck.get("lz_pid")||ls.get("lz-pid",null)||uuid();ls.set("lz-pid",PID);ck.set("lz_pid",PID);
 const DEVICE=/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":/Android/.test(navigator.userAgent)?"android":/Mobi/.test(navigator.userAgent)?"other":"desktop";
 let country=null,geo=null,askedNow=false,homeDiv=ls.get("lz-home-div",null),consent=ck.get("lz_consent"),home=ls.get("lz-home",null),homeSrc=ls.get("lz-home-src",null),stats=null,heat=false;
+let room=+ls.get("lz-room",-1);if(!(room>=-1&&room<=7))room=-1;
+const roomTitle=()=>room<0?t("chatH"):t("roomH",{d:DV[room][lang=="bn"?1:0]});
 const NICKS=["mama","bhai","apu","bro","polapain","dosto","boss","chacha"];
 let myName=ls.get("lz-name",null)||NICKS[Math.floor(Math.random()*NICKS.length)]+"_"+Math.floor(1000+Math.random()*9000);ls.set("lz-name",myName);
 let myHash=ls.get("lz-hash",null);
@@ -518,7 +525,7 @@ function render(){
   for(const k of["title","cta","pH","pV","pG","hLive","subLive","hLast","hGrave"])$(k).textContent=t(k);
   $("lOn").textContent=t("online");$("lDay").textContent=t("day");$("lLeft").textContent=t("left");$("lVotes").textContent=t("votes");$("lTime").textContent=t("time");$("lStreak").textContent=t("streak");
   $("lbn").setAttribute("aria-pressed",lang=="bn");$("len").setAttribute("aria-pressed",lang=="en");
-  $("chatT").textContent=t("chat");$("cH").textContent=t("chatH");$("cOnL").textContent=t("online");$("cAs").textContent=t("as");$("cSend").textContent=t("send");$("pkH").textContent=t("pkH");$("tag").textContent=t("tag");$("pkSave").textContent=t("pkSave");$("cText").placeholder=t("say");
+  $("chatT").textContent=t("chat");$("cH").textContent=roomTitle();$("cOnL").textContent=t("online");$("cAs").textContent=t("as");$("cSend").textContent=t("send");$("pkH").textContent=t("pkH");$("tag").textContent=t("tag");$("pkSave").textContent=t("pkSave");$("cText").placeholder=t("say");
   $("fabT").textContent=t("hWhy");$("wH").textContent=t("hWhy");$("wS").textContent=t("subWhy");$("wClose").textContent=t("closeW");
   $("q").placeholder=t("q");$("ckSet").textContent=t("ckSet");$("heat").textContent=t("heat");$("heat").setAttribute("aria-pressed",heat);
   $("pHome").textContent=consent==="0"?t("home")+" "+t("homeOff"):home!=null?t("youFrom",{d:nm(home)}):homeDiv!=null?t("youFrom",{d:dvn(homeDiv)}):t("home")+" —";
@@ -567,6 +574,14 @@ function cooldown(sec){coolUntil=Date.now()+sec*1000;clearInterval(cooldown.h);
     b.disabled=true;b.textContent=num(left+"s")};
   step();cooldown.h=setInterval(step,250)}
 let msgs=[],lastId=0,unread=0,chatReady=false,sending=false;
+function renderRooms(){
+  $("cH").textContent=roomTitle();
+  const ids=[-1,0,1,2,3,4,5,6,7];
+  $("rooms").innerHTML=ids.map(i=>`<button role="tab" data-r="${i}" aria-selected="${i===room}">${esc(i<0?t("allBD"):DV[i][lang=="bn"?1:0])}${i>=0&&homeDiv!=null&&+homeDiv===i?`<span class="me">· ${esc(t("yours"))}</span>`:""}</button>`).join("");
+  $("rooms").querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest",inline:"center"});
+}
+$("rooms").onclick=e=>{const b=e.target.closest("button");if(!b)return;const r=+b.dataset.r;if(r===room)return;
+  room=r;ls.set("lz-room",room);msgs=[];lastId=0;renderRooms();renderChat(true);pullChat()};
 function renderChat(stick){
   const box=$("msgs"),atBottom=stick||box.scrollHeight-box.scrollTop-box.clientHeight<60;
   box.innerHTML=msgs.length?msgs.map(([id,n,b,at,h,hm])=>{const d=new Date(at),tm=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
@@ -575,7 +590,10 @@ function renderChat(stick){
   $("chatN").hidden=!unread;$("chatN").textContent=num(unread>99?"99+":unread);
 }
 async function pullChat(){
-  try{const rows=await rpc("lz_chat_list",{p_after:lastId});
+  const r0=room;
+  try{let rows=await rpc("lz_chat_list",{p_after:lastId,p_room:r0<0?null:r0});
+    if(r0!==room)return;
+    rows=rows.filter(r=>r[0]>lastId);
     if(rows.length){msgs=msgs.concat(rows).slice(-200);lastId=rows[rows.length-1][0];if(chatReady&&!$("chat").open)unread+=rows.filter(r=>r[4]!==myHash).length}
     chatReady=true;renderChat();
   }catch(e){}
@@ -591,13 +609,13 @@ $("cPick").addEventListener("submit",async e=>{
   try{const r=await rpc("lz_check_name",{p_name:v});myName=r.name;ls.set("lz-name",myName);ls.set("lz-name-set",true);nameSet=true;$("cName").value=myName;chatMode();$("cText").focus()}
   catch(err){$("pkErr").textContent=errText(err)}
 });
-$("chatBtn").onclick=()=>{$("chat").showModal();unread=0;renderChat(true);$("cName").value=myName;chatMode();pullChat()};
+$("chatBtn").onclick=()=>{$("chat").showModal();renderRooms();unread=0;renderChat(true);$("cName").value=myName;chatMode();pullChat()};
 $("cClose").onclick=()=>$("chat").close();
 $("cName").addEventListener("change",e=>{const v=e.target.value.trim().slice(0,20);if(v){myName=v;ls.set("lz-name",v);ls.set("lz-name-set",true)}else e.target.value=myName});
 $("cForm").addEventListener("submit",async e=>{
   e.preventDefault();const inp=$("cText"),body=inp.value.trim();if(!body||sending||Date.now()<coolUntil)return;
   sending=true;$("cErr").textContent="";
-  try{const r=await rpc("lz_chat_send",{p_player:PID,p_name:myName,p_body:body});myHash=r.h;ls.set("lz-hash",myHash);inp.value="";setSlow(r.slow||0);if(r.slow)cooldown(r.slow);await pullChat();renderChat(true)}
+  try{const r=await rpc("lz_chat_send",{p_player:PID,p_name:myName,p_body:body,p_room:room<0?null:room});myHash=r.h;ls.set("lz-hash",myHash);inp.value="";setSlow(r.slow||0);if(r.slow)cooldown(r.slow);await pullChat();renderChat(true)}
   catch(err){$("cErr").textContent=errText(err);if(err.message==="bad_name"){nameSet=false;ls.set("lz-name-set",false);chatMode(errText(err))}if(err.message==="slow_mode"){setSlow(+err.detail||slow||10);cooldown(+err.detail||10)}}
   sending=false;
 });
